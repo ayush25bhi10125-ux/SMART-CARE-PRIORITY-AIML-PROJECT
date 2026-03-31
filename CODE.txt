@@ -1,0 +1,55 @@
+# SMART CARE PRIORITY
+
+# Step 1: Predefined conditions database
+conditions = {
+    "Flu": {
+        "symptoms": ["fever", "cough", "fatigue"],
+        "urgency": "Medium",
+        "advice": "Rest and drink fluids. Consult a doctor if symptoms worsen."
+    },
+    "Common Cold": {
+        "symptoms": ["cough", "sneezing", "runny nose"],
+        "urgency": "Low",
+        "advice": "Take rest and stay hydrated."
+    },
+    "Heart Attack": {
+        "symptoms": ["chest pain", "shortness of breath", "sweating"],
+        "urgency": "High",
+        "advice": "Seek immediate medical attention!"
+    },
+    "COVID-19": {
+        "symptoms": ["fever", "cough", "loss of taste", "fatigue"],
+        "urgency": "Medium",
+        "advice": "Isolate and get tested."
+    }
+}
+
+# Step 2: Take user input
+user_input = input("Enter symptoms (comma separated): ").lower()
+
+# Convert input into a list
+user_symptoms = [sym.strip() for sym in user_input.split(",")]
+
+# Step 3: Match symptoms
+best_match = None
+max_matches = 0
+
+for condition, data in conditions.items():
+    match_count = 0
+    
+    for symptom in user_symptoms:
+        if symptom in data["symptoms"]:
+            match_count += 1
+    
+    if match_count > max_matches:
+        max_matches = match_count
+        best_match = condition
+
+# Step 4: Output result
+if best_match:
+    print("\nPossible Condition:", best_match)
+    print("Urgency Level:", conditions[best_match]["urgency"])
+    print("Advice:", conditions[best_match]["advice"])
+else:
+    print("\nNo matching condition found.")
+    print("Please consult a doctor for accurate diagnosis.")
